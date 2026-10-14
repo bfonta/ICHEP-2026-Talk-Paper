@@ -3,13 +3,13 @@
 \usepackage{siunitx}
 \RequirePackage{orcidlink}
 %
-\usepackage{lineno} % for line numbers
-\linenumbers % for line numbers
+%% \usepackage{lineno} % for line numbers
+%% \linenumbers % for line numbers
 %
 \title{Revolutionizing the CMS High-Level Trigger System at HL-LHC with Next Generation Triggers}
 
-\author[a]{Bruno Alves\orcidlink{0000-0001-9752-0624}\footnote{Copyright 2026 CERN for the benefit of the CMS Collaboration. Reproduction of this article or parts of it is allowed as specified in the CC-BY-4.0 license.}}
-
+\author[a]{Bruno Alves\orcidlink{0000-0001-9752-0624}}
+% \footnote{Copyright 2026 CERN for the benefit of the CMS Collaboration. Reproduction of this article or parts of it is allowed as specified in the CC-BY-4.0 license.}
 \affiliation[a]{CERN, 1211 Geneva 23, Switzerland}
 
 \emailAdd{bruno.alves@cern.ch}
@@ -28,8 +28,8 @@ Natal, Brazil\\}
 \section{The NGT Scouting Stream at the HL-LHC}
 \label{intro}
 
-The CMS experiment at the LHC employs a two-tiered online selection system: the hardware-based Level-1 Trigger (L1T), operating within a \SI{12.5}{\micro\second} latency budget, and the software-based High-Level Trigger (HLT), with a processing throughput constrained by the available compute resources, corresponding to an average event processing time of \SI{1}{\second}.
-Together, these systems reduce the \SI{40}{\mega\hertz} bunch-crossing rate to an affordable data-recording volume~\cite{cms}.
+The CMS experiment~\cite{cms,cmsrun3} at the LHC employs a two-tiered online selection system: the hardware-based Level-1 Trigger (L1T), operating within a \SI{12.5}{\micro\second} latency budget, and the software-based High-Level Trigger (HLT), with a processing throughput constrained by the available compute resources, corresponding to an average event processing time of \SI{1}{\second}.
+Together, these systems reduce the \SI{40}{\mega\hertz} bunch-crossing rate to an affordable data-recording volume.
 To circumvent computing and storage bottlenecks, CMS pioneered \textit{data scouting}, which reconstructs events at the HLT level and outputs a streamlined, analysis-ready format without retaining raw detector data for full offline reconstruction~\cite{scout}. \par
 
 During the High-Luminosity LHC (HL-LHC) era, the instantaneous luminosity will reach \sm\SI{7.5e34}{\per\square\centi\meter\per\second}, resulting in an average pileup of 200 and creating an unprecedentedly dense collision environment.
@@ -72,12 +72,12 @@ We evaluate five tracking configurations, encompassing three baseline strategies
   \textit{iii)} a DNN selection step to remove fake tracks without compromising efficiency, leveraging CMS heterogeneous computing resources.
 \item \texttt{Improved Pixel Tracks}: The \texttt{Baseline Pixel Tracks} configuration enhanced with the same three algorithmic optimizations.
 \end{itemize}
-
-\noindent The following section evaluates the timing, memory usage, and physics performance of the configurations above. \par
-
+%
+%% \noindent The following section evaluates the timing, memory usage, and physics performance of the configurations above. \par
+%
 \section{Performance Results}
 \label{sec:perf}
-
+%
 To assess computational feasibility, average per-event HLT processing times were benchmarked for the five tracking configurations in Section~\ref{sec:track} across CPU-only and CPU+GPU execution paths (Fig.~\ref{fig:timing}).
 The benchmarks used 900 simulated $t\bar{t}$ events at an average pileup of 200.
  The L1-accepted fraction is 81.5\%, computed as the ratio between the number of events flagging at least one L1 seed and the total number of processed events.
@@ -158,6 +158,8 @@ Ultimately, the CMS online reconstruction chain, together with the relatively si
 \begin{thebibliography}{99}
 \bibitem{cms}
   The CMS Collaboration. ``The CMS Experiment at the CERN LHC''. In: JINST 3 (2008), S08004. DOI: \url{https://doi.org/10.1088/1748-0221/3/08/S08004}.
+\bibitem{cmsrun3}
+  The CMS Collaboration. ``Development of the CMS detector for the CERN LHC Run 3''. In: JINST 19 (2024), P05064. DOI: \url{https://doi.org/10.1088/1748-0221/19/05/P05064}
 \bibitem{scout}
   The CMS Collaboration. ``Enriching the physics program of the CMS experiment via data scouting and data parking''. Physics Reports Volume 1115, 17 April 2025, Pages 678-772. \url{https://doi.org/10.1016/j.physrep.2024.09.006}
 \bibitem{ngt}
